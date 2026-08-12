@@ -1,13 +1,19 @@
 import express from 'express';
 import helmet from 'helmet';
-import { healthRouter } from './routers/index.js'; 
+import { healthRouter, calculatorRouter } from './routers/index.js'; 
+import { logger } from './middlewares/index.js';
 
 const app = express();
 const port = 3000;
 
 app.use(helmet());
 
+// Middlewares
+app.use(logger);
+
+// Different routes
 app.use('/health', healthRouter);
+app.use('/calculator', calculatorRouter);
 
 app.listen(port, () =>{
     console.log(`Example app listening at http://localhost:${port}`);
