@@ -1,7 +1,7 @@
 import express from 'express';
 import helmet from 'helmet';
 import { healthRouter, calculatorRouter } from './routers/index.js'; 
-import { logger } from './middlewares/index.js';
+import { logger, addTimestamp } from './middlewares/index.js';
 
 const app = express();
 const port = 3000;
@@ -10,6 +10,7 @@ app.use(helmet());
 
 // Middlewares
 app.use(logger);
+app.use(addTimestamp);
 
 // Different routes
 app.use('/health', healthRouter);
