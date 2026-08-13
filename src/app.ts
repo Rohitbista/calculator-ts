@@ -9,6 +9,7 @@ const port = 3000;
 app.use(helmet());
 
 // Middlewares
+app.use(express.json())
 app.use(logger);
 app.use(addTimestamp);
 
