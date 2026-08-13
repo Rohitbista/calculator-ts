@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import type { Request } from 'express';
 import type { CalculatorRequestBody } from '../types/index.js';
+import { validateCalculatorRequest } from '../middlewares/index.js';
 
 export const router = Router()
 
@@ -17,7 +18,10 @@ router.get('/:id', (req: Request, res) => {
     });
 });
 
-router.post('/', (req: Request<{}, any, CalculatorRequestBody>, res) => {
+router.post(
+    '/', 
+    validateCalculatorRequest,
+    (req: Request<{}, any, CalculatorRequestBody>, res) => {
     const {operator, operand1, operand2} = req.body;
     let result: number | string;
     switch (operator) {
